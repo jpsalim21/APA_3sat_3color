@@ -63,6 +63,8 @@ def sat_para_3color_grafo(cnf : CNF):
         arestas.append((indice_clausula, vertex_resultado_primeiro_or_2))
         arestas.append((indice_clausula, vertex_3))
         vertex_resultado_final = indice_clausula
+        indice_clausula += 1
+        print(vertex_resultado_final)
 
         arestas.append((vertex_resultado_final, 0))  
         arestas.append((vertex_resultado_final, 2))
@@ -72,13 +74,19 @@ def sat_para_3color_grafo(cnf : CNF):
 
 
 if __name__ == "__main__":
-    n_vars = 5
+    n_vars = 3
     razao = 4.26  # região da transição de fase para 3-SAT aleatório
-    n_clausulas = 3  # round(razao * n_vars)
+    n_clausulas = 2  # round(razao * n_vars)
 
+    '''
     cnf = gerar_3sat(n_vars, n_clausulas, seed=42)
     print(f"Variáveis: {n_vars} | Cláusulas: {n_clausulas}")
     print("Fórmula:", formatar(cnf))
+    '''
+    
+    cnf = CNF()
+    clausulas = [[1, 5, -3], [5, 1, 3], [5, -1, -3]]
+    cnf.extend(clausulas)
 
     sat, modelo = resolver(cnf)
     if sat:

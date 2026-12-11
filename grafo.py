@@ -67,7 +67,7 @@ class Grafo:
         self.cores[0] = 0 
         self.cores[1] = 1
         self.cores[2] = 2
-        if self._backtrack(0):
+        if self._backtrack(3):
             return True
         self.cores = [None] * self.n
         self.cores[0] = 0
