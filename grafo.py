@@ -19,6 +19,9 @@ class Grafo:
         self.adj: list[set[int]] = [set() for _ in range(n_vertices)]
         self.arestas: list[tuple[int, int]] = []
         self.cores: list[int | None] = [None] * n_vertices
+        self.cores[0] = 0
+        self.cores[1] = 1
+        self.cores[2] = 2
         for u, v in arestas or []:
             self.adicionar_aresta(u, v)
 
@@ -61,9 +64,15 @@ class Grafo:
         contrário retorna False e deixa o grafo sem cores.
         """
         self.cores = [None] * self.n
+        self.cores[0] = 0 
+        self.cores[1] = 1
+        self.cores[2] = 2
         if self._backtrack(0):
             return True
         self.cores = [None] * self.n
+        self.cores[0] = 0
+        self.cores[1] = 1
+        self.cores[2] = 2
         return False
 
     def _cores_vizinhas(self, v: int) -> set[int]:

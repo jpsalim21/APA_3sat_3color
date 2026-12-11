@@ -4,7 +4,7 @@ from pysat.solvers import Glucose3
 import random
 
 '''
-FORMATO DA CLÁUSULA: [x1, -x2, x3] representa (x1 ∨ ¬x2 ∨ x3)
+FORMATO DA CLÁUSULA: [1, -2, 3] representa (x1 ∨ ¬x2 ∨ x3)
 '''
 
 def gerar_3sat(n_vars: int, n_clausulas: int, seed: int | None = None) -> CNF:
@@ -20,6 +20,8 @@ def gerar_3sat(n_vars: int, n_clausulas: int, seed: int | None = None) -> CNF:
         clausula = [v if rng.random() < 0.5 else -v for v in vars_]
         print(f"Cláusula gerada: {clausula}")
         cnf.append(clausula)
+    print("CNF: ", cnf.clauses)
+    print("Número de variáveis: ", cnf.nv)
     return cnf
 
 def resolver(cnf: CNF):
