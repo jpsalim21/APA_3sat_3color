@@ -8,7 +8,7 @@ from __future__ import annotations
 import math
 import random
 
-NOMES_CORES = {0: "vermelho", 1: "verde", 2: "azul"}
+NOMES_CORES = {0: "Falso", 1: "Verdadeiro", 2: "Neutro"}
 HEX_CORES = {0: "#e74c3c", 1: "#2ecc71", 2: "#3498db"}
 COR_SEM_COR = "#d0d0d0"
 
