@@ -72,20 +72,31 @@ def sat_para_3color_grafo(cnf : CNF):
     grafo = Grafo(numero_nos, arestas)
     return grafo
 
+def transformar_resposta(cores: list[int], n_vars: int):
+    modelo = []
+    for i in range(1, n_vars + 1):
+        if cores[lit_vert(i)] == 1:  # Se a cor do literal positivo for 1 (true)
+            modelo.append(True)
+        elif cores[lit_vert(-i)] == 1:  # Se a cor do literal negativo for 1 (true)
+            modelo.append(False)
+    return modelo
+
 
 if __name__ == "__main__":
+
+    '''
     n_vars = 3
     razao = 4.26  # região da transição de fase para 3-SAT aleatório
     n_clausulas = 2  # round(razao * n_vars)
-
-    '''
     cnf = gerar_3sat(n_vars, n_clausulas, seed=42)
     print(f"Variáveis: {n_vars} | Cláusulas: {n_clausulas}")
     print("Fórmula:", formatar(cnf))
     '''
-    
+
+    n_vars = 5
     cnf = CNF()
     clausulas = [[1, 5, -3], [5, 1, 3], [5, -1, -3]]
+    n_clausulas = len(clausulas)
     cnf.extend(clausulas)
 
     sat, modelo = resolver(cnf)
@@ -103,4 +114,8 @@ if __name__ == "__main__":
         print("Cores atribuídas aos vértices:", grafo.cores)
     else:
         print("\nGRAFO NÃO É 3-COLORÍVEL")
+
+    resposta = transformar_resposta(grafo.cores, n_vars)
+    print("Resposta transformada para o modelo SAT:", resposta)
+    
     grafo.desenhar(arquivo="grafo_3color.png", mostrar=True)
